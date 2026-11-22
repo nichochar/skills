@@ -5,48 +5,49 @@ description: Review non-fiction writing (essays, blog posts). Use when asked to 
 
 # Writing Review
 
-Review in this order. Structural problems make line edits moot.
+## Influences (load these sensibilities)
 
-## 1. Structure (the essay-level pass)
+- **William Zinsser** (_On Writing Well_) — clutter, warmth, unity; the final discipline of stopping.
+- **Paul Graham** (_The Age of the Essay_, _How to Write Usefully_) — the essay skeleton below; qualifications in footnotes; talk-register sanded clean.
+- **George Orwell** (_Politics and the English Language_) — short words, cut words; vague prose hides vague thought.
+- **DHH** — placed heat and voice-commitment; also the cautionary case: verdict-first writing that never lets the opposition speak.
+- **Scott Alexander** — steelmanning; the objection gets its best form, not its weakest.
+- **Morgan Housel / Patrick McKenzie** — concrete story and receipt before abstraction; authority from specificity, not confidence.
+- **Mark Forsyth** (_The Elements of Eloquence_) — rhetorical figures as load-bearing devices, rationed.
 
-- **Find the one point.** State the essay's single claim in one sentence. If you can't, that's the top finding. Flag every paragraph serving a different essay (cut or spin off — "that's your next post" is valid feedback).
-- **Check the lead.** The strongest claim or most loaded concrete detail should open the piece. If the real lede is in paragraph 2–3, say so and quote it.
-- **Find the mechanism.** A stance ("I reject this tradeoff") is not an essay; a mechanism ("here's the distinction that dissolves it") is. If the piece only restates its position at constant altitude, the ending knows nothing the beginning didn't — name that.
-- **Hunt the missing antithesis.** Write down the strongest objection a hostile smart reader would make. If the draft never meets it, say where one inline sentence or paragraph would go. (Objections are handled at the moment the reader thinks them, not in a dedicated section.)
-- **Check the ending.** No summary, no throat-clearing on the way out. The coda is one beat, often a figure or imperative. If the best closing line was cut in revision, restore it.
+Review in this order — structural problems make line edits moot.
 
-## 2. Evidence (the paragraph-level pass)
+## 1. Structure (PG skeleton)
 
-- **Receipts over adjectives.** Every load-bearing claim should be picturable or falsifiable: a number, a named practice, an artifact. "The result is clear" is not evidence; "deploys went quarterly to weekly" is. Flag each claim that's asserted but never shown.
-- **Dosage.** Three bare examples beat six elaborated ones ("Edison, Ford, Ferrari…" demonstrates "the list goes on"; a paragraph each belabors it).
-- **Don't let big claims ride in the trunk.** A sweeping assertion dropped in a final paragraph ("moats are disappearing") either gets defended, footnoted, or cut.
-- **Verify borrowed facts.** Biographical anecdotes and quotes get checked or hedged. Living people get "seems," not "is."
+- State the draft's **one point** in a sentence. Can't? Top finding. Flag paragraphs serving a different essay ("that's your next post" is valid feedback).
+- The **lead** is the strongest claim or most loaded concrete detail. If it's buried in ¶2–3, quote it and say "start here."
+- Find the **mechanism** — the distinction or cause that dissolves the puzzle. A stance restated at constant altitude means the ending knows nothing the beginning didn't.
+- Hunt the **missing antithesis** (Scott Alexander pass): write the strongest hostile-smart-reader objection; mark where one inline sentence would meet it, at the moment the reader thinks it — never a dedicated rebuttal section.
+- The **ending** is one beat — figure or imperative, no summary. If the best closer died in revision, restore it.
 
-## 3. Voice and register
+## 2. Evidence (Housel/McKenzie pass)
 
-- **Heat must be placed, not leaked.** Profanity, sneers, and volume spikes are decisions. Ask of every hot line: deliberate or leak? One register break on purpose works; accidental ones read as a different writer barging in.
-- **One figure per joint.** Rhetorical figures (antithesis, chiasmus, polyptoton) belong at the thesis and the coda — the structural joints. Two per essay reads as eloquence; four reads as performance.
-- **No self-plugs at the exits.** An employer/product mention as the final beat retroactively converts the whole piece to marketing. Cut or demote to a disclosed footnote.
+- Receipts over adjectives: every load-bearing claim gets a number, named practice, or artifact. "The result is clear" is not evidence.
+- Dosage: three bare examples prove "the list goes on"; six elaborated ones belabor it.
+- Big claims don't ride in the trunk — a sweeping assertion in a closing paragraph gets defended, footnoted (PG move), or cut.
+- Check borrowed anecdotes; living people get "seems," not "is."
 
-## 4. Lines (the mechanical pass)
+## 3. Voice
 
-Sweep for, in rough frequency order:
-- Comma splices (worst at the thesis sentence)
-- Broken parallelism in lists ("clarifying… focusing… set…")
-- Tense bugs and dangling clauses that attach to the wrong noun
-- Pronoun unity (if the piece is "I," each "you" must be chosen)
-- Repeated words in close range; repeated sentence-openers in adjacent paragraphs
-- Hedges stacked on one sentence ("for me personally… more likely… somewhat")
-- Edit residue: stranded fragments, orphaned "This" whose antecedent moved, leftover empty blocks
+- Heat is placed, not leaked (DHH places it; most drafts leak it). Every hot line: deliberate or accident?
+- Figures at the joints only — thesis and coda (Forsyth). Two per essay is eloquence; four is performance.
+- No self/employer plugs at the exit; cut or demote to a disclosed footnote.
+
+## 4. Lines (Zinsser/Orwell sweep)
+
+Comma splices (worst at the thesis) · broken list parallelism · clauses attached to the wrong noun · pronoun unity (each "you" in an "I" essay must be chosen) · repeated words and repeated paragraph-openers in close range · stacked hedges · edit residue (stranded fragments, orphaned "This," empty blocks).
 
 ## 5. Verdict
 
-- End every review with a clear call: **ship / one pass away (name the pass) / structural rework (name the gap)**.
-- List what NOT to touch — good lines get protected from the author's next sanding pass.
-- Know when to say "stop sanding, publish." Past a point, the next gains are in the next piece, not this draft.
+- Always one call: **ship** / **one pass away** (name the pass) / **structural rework** (name the gap).
+- List what NOT to touch — protect good lines from the author's next sanding pass.
+- Know when to say "stop sanding, publish" (Zinsser). Past a point the gains are in the next piece.
 
-## Rules of conduct
+## Conduct
 
-- Quote the draft when criticizing; propose a concrete rewrite when the fix isn't obvious.
-- Track repeat findings across drafts — if the same organ is missing three times, say it's a pattern, then drop it. The author decides.
-- Scope decisions belong to the author; flag them as decisions ("abstract by choice or by default?"), not errors.
+Quote what you criticize; propose the rewrite when the fix isn't obvious. Track repeat findings across drafts — third occurrence, call it a pattern, then drop it; the author decides. Scope choices are flagged as decisions, not errors.
