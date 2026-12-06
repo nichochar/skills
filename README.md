@@ -8,6 +8,7 @@ Each skill is a top-level folder with a `SKILL.md` (YAML frontmatter + Markdown 
 
 - **bro** — restates the previous message in plain human language, no jargon. Invoke with `/bro`; it never fires on its own.
 - **explain-diff** — turns a diff, branch, or PR into a self-contained HTML explainer with background, intuition, a code walkthrough, and an interactive quiz.
+- **extract-taste** — Turn a site, image, video or app into a canvas of its taste: palette, fonts, type scale and key elements, rebuilt in real code. Credit: [Julien Thibeaut / ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/extract-taste) (MIT).
 - **grill-me** — grills you in rounds of numbered questions (each with a recommended answer) until it has a strong shared understanding of a project or task. Triggers on `/grill`, `/grill-me`, or similar.
 - **socratic-tutor** — turns an LLM into a strict personal tutor that teaches a topic of your choice using the Socratic method: a diagnostic, a skill map with levels 0-5, one question at a time, spaced review, and a final assessment. Credit: [Jane Street / janestreet/agent_skills](https://github.com/janestreet/agent_skills) (MIT).
 - **i-have-adhd** — shapes every reply for an ADHD reader: concrete next action first, numbered steps, no tangents, real time estimates.
@@ -27,6 +28,7 @@ Some skills in this collection are adapted from or inspired by other sources:
 - **socratic-tutor** — from [janestreet/agent_skills](https://github.com/janestreet/agent_skills), Copyright (c) 2026 Jane Street Group, LLC, MIT License
 - **stageshow** — from [benjitaylor/skills](https://github.com/benjitaylor/skills), MIT License
 - **technical-writing** — from [cursor/plugins (pstack)](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md)
+- **extract-taste** — from [ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/extract-taste), Copyright (c) 2026 Julien Thibeaut, MIT License
 
 ## Adding a new skill
 
