@@ -7,6 +7,7 @@ Each skill is a top-level folder with a `SKILL.md` (YAML frontmatter + Markdown 
 ## Skills
 
 - **bro** — restates the previous message in plain human language, no jargon. Invoke with `/bro`; it never fires on its own.
+- **create-canvas** — Build a freeform canvas to explore, compare, and iterate on ideas. Credit: [Julien Thibeaut / ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/create-canvas) (MIT).
 - **explain-diff** — turns a diff, branch, or PR into a self-contained HTML explainer with background, intuition, a code walkthrough, and an interactive quiz.
 - **extract-taste** — Turn a site, image, video or app into a canvas of its taste: palette, fonts, type scale and key elements, rebuilt in real code. Credit: [Julien Thibeaut / ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/extract-taste) (MIT).
 - **grill-me** — grills you in rounds of numbered questions (each with a recommended answer) until it has a strong shared understanding of a project or task. Triggers on `/grill`, `/grill-me`, or similar.
@@ -29,6 +30,7 @@ Some skills in this collection are adapted from or inspired by other sources:
 - **stageshow** — from [benjitaylor/skills](https://github.com/benjitaylor/skills), MIT License
 - **technical-writing** — from [cursor/plugins (pstack)](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md)
 - **extract-taste** — from [ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/extract-taste), Copyright (c) 2026 Julien Thibeaut, MIT License
+- **create-canvas** — from [ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/create-canvas), Copyright (c) 2026 Julien Thibeaut, MIT License
 
 ## Adding a new skill
 
