@@ -7,6 +7,7 @@ Each skill is a top-level folder with a `SKILL.md` (YAML frontmatter + Markdown 
 ## Skills
 
 - **bro** — restates the previous message in plain human language, no jargon. Invoke with `/bro`; it never fires on its own.
+- **build-a-brand** — takes a product from no brand to a live one in five phases: explore many directions, zoom in on the favorites, decide and polish, present it like a design studio, then put it in the code.
 - **create-canvas** — Build a freeform canvas to explore, compare, and iterate on ideas. Credit: [Julien Thibeaut / ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/create-canvas) (MIT).
 - **explain-diff** — turns a diff, branch, or PR into a self-contained HTML explainer with background, intuition, a code walkthrough, and an interactive quiz.
 - **extract-taste** — Turn a site, image, video or app into a canvas of its taste: palette, fonts, type scale and key elements, rebuilt in real code. Credit: [Julien Thibeaut / ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/extract-taste) (MIT).
