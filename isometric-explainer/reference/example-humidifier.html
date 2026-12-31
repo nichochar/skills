@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Humidifier and piezo figures</title>
+<meta name="claude:search" content="Two interactive hand-inked isometric figures that explain how an ultrasonic cool-mist humidifier works and how the piezoelectric disc inside it vibrates. Buttons turn the machine on, open a cutaway, label the parts, switch between tap and distilled water, and drive the crystal with positive, negative or alternating voltage or squeeze it. Drawn in a sketchy ink style on flat colour plates, like an illustrated science museum exhibit.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#16181b,#ecebe6);--mute:light-dark(#555,#a9a9a4);--acc:#ff5a3c;--p1:#f6e3a1;--p2:#f9c9b2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Kalam,cursive;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+button{font:600 15px "Instrument Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#ff5a3c" stroke="none"/></marker></defs></svg>
+
+<style>header{max-width:1240px;margin:0 auto;padding:40px 20px 8px}header p{max-width:62ch;color:var(--mute);margin:12px 0 0}</style>
+<header><h1>How your humidifier makes mist without boiling</h1><p>Two playable figures. Run the machine, open it up, then drive the crystal that does all the work.</p></header>
+
+<style>
+.fig{max-width:1240px;margin:0 auto;padding:24px 20px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.fig{grid-template-columns:minmax(0,1fr);gap:16px}}
+.plate{border-radius:18px;padding:6px}.plate svg{display:block;width:100%;height:auto}
+.no{font:400 18px Kalam,cursive;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.say{min-height:6.5em;margin:0;max-width:60ch}
+.note{color:var(--mute);font-size:15px;margin:0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.note button{min-height:36px;font-size:14px;padding:0 12px}
+.lab{font:400 15px Kalam,cursive;fill:#16181b;paint-order:stroke;stroke-width:4px;stroke-linejoin:round}
+</style>
+<section class="fig">
+<div class="plate" style="background:var(--p1)"><svg id="hs" viewBox="0 0 520 470" role="img" aria-label="Isometric ink drawing of an ultrasonic humidifier"></svg></div>
+<div><div class="no">Fig. 01</div><h2>The ultrasonic humidifier</h2>
+<p class="say" id="hsay"></p>
+<div class="ctl"><button id="hPow" aria-pressed="false">Turn on</button><button id="hCut" aria-pressed="false">Cutaway</button><button id="hLab" aria-pressed="false">Label parts</button><button id="hTap" aria-pressed="false">Use tap water</button></div>
+<p class="note"><span id="hdust"></span><button id="hClr" hidden>Wipe the shelf</button></p></div>
+</section>
+
+<section class="fig">
+<div class="plate" style="background:var(--p2)"><svg id="ps" viewBox="0 0 520 440" role="img" aria-label="Isometric ink drawing of a piezoelectric disc with a zoomed-in crystal cell"></svg></div>
+<div><div class="no">Fig. 02</div><h2>The piezoelectric disc</h2>
+<p class="say" id="psay"></p>
+<div class="ctl" id="pm"><button data-m="off" aria-pressed="true">Off</button><button data-m="pos" aria-pressed="false">+ voltage</button><button data-m="neg" aria-pressed="false">− voltage</button><button data-m="ac" aria-pressed="false">AC</button><button data-m="squeeze" aria-pressed="false">Squeeze it</button><button id="pLab" aria-pressed="false">Label parts</button></div>
+<p class="note">Shown about a million times slower and thousands of times bigger than the real motion.</p></div>
+</section>
+
+<style>footer{max-width:1240px;margin:0 auto;padding:24px 20px 48px;color:var(--mute);font-size:14px}footer a{color:inherit}</style>
+<footer>Drawing style after <a href="https://colorfigures.vercel.app">Colorfigures</a>.</footer>
+
+<script>
+{
+const K='#16181b',A='#ff5a3c',$=id=>document.getElementById(id);
+const cyl=(cx,cy,rx,ry,h,f,x='')=>{const t=cy-h;return `<path d="M${cx-rx},${cy}L${cx-rx},${t}A${rx},${ry} 0 0 1 ${cx+rx},${t}L${cx+rx},${cy}A${rx},${ry} 0 0 1 ${cx-rx},${cy}Z" fill="${f}" ${x}/><ellipse cx="${cx}" cy="${t}" rx="${rx}" ry="${ry}" fill="${f}" ${x}/>`};
+const lab=(ax,ay,lx,ly,lines,anc,pl)=>{const tx=anc==='end'?lx-4:anc==='start'?lx+4:lx;const ty=anc==='middle'?(ly<ay?ly-6-17*(lines.length-1):ly+14):ly+5;return `<line x1="${ax}" y1="${ay}" x2="${lx}" y2="${ly}" stroke="${K}" stroke-width="1.4"/><circle cx="${ax}" cy="${ay}" r="3" fill="${K}"/><text class="lab" stroke="${pl}" x="${tx}" y="${ty}" text-anchor="${anc}">${lines.map((l,i)=>`<tspan x="${tx}" dy="${i?17:0}">${l}</tspan>`).join('')}</text>`};
+const f1=v=>(+v).toFixed(1);
+
+/* ---------- Fig 1: humidifier ---------- */
+const H={on:false,cut:false,lab:false,tap:false,mist:[],dust:[],t:0};
+const hs=$('hs');
+function stepH(){
+  H.t+=1/30;
+  if(H.on){
+    for(let i=0;i<2;i++)H.mist.push({x:260+(Math.random()-.5)*12,y:146,vx:(Math.random()-.5)*.8,vy:-(1.6+Math.random()*1.1),r:3+Math.random()*3,l:0,ph:Math.random()*6});
+    if(H.tap&&H.dust.length<500&&Math.random()<.45){const a=Math.random()*6.283,k=1.08+Math.random()*.5;H.dust.push([260+Math.cos(a)*98*k,370+Math.sin(a)*57*k])}
+  }
+  for(const m of H.mist){m.x+=m.vx+Math.sin(H.t*3+m.ph)*.5;m.y+=m.vy;m.r+=.14;m.l+=1/100}
+  H.mist=H.mist.filter(m=>m.l<1&&m.y>-20);
+}
+function drawH(){
+  const cx=260,t=H.t,on=H.on,cut=H.cut||H.lab;
+  let s=`<ellipse cx="${cx}" cy="378" rx="132" ry="72" fill="#00000014"/>`;
+  s+=H.dust.map(d=>`<circle cx="${f1(d[0])}" cy="${f1(d[1])}" r="1.8" fill="#6f685d"/>`).join('');
+  s+=`<g filter="url(#ink)" stroke="${K}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">`;
+  s+=cyl(cx,370,98,57,50,cut?'rgba(255,255,255,.55)':'#fbfaf6');
+  if(cut){
+    s+=`<rect x="${cx-85}" y="343" width="50" height="18" rx="3" fill="#2d6f75"/>`+[0,1,2].map(i=>`<rect x="${cx-78+i*14}" y="347" width="8" height="10" fill="#d8d2c4" stroke-width="1.2"/>`).join('');
+    const a=on?t*14:0;
+    s+=`<circle cx="${cx+55}" cy="350" r="15" fill="#fff"/>`+[0,1,2].map(i=>{const q=a+i*2.094;return `<path d="M${cx+55},350L${f1(cx+55+13*Math.cos(q))},${f1(350+13*Math.sin(q)*.6)}" stroke-width="3"/>`}).join('');
+    s+=`<path d="M${cx+55},335V200Q${cx+55},170 ${cx+24},162" fill="none" stroke-dasharray="7 6" stroke-dashoffset="${on?f1(-(t*40)%13):0}" stroke="${on?A:K}"/>`;
+  }
+  s+=`<ellipse cx="${cx}" cy="403" rx="14" ry="7" fill="${on?A:'#e8e4da'}"/><circle cx="${cx-38}" cy="400" r="4" fill="${on?'#5fd4ff':'#bbb'}"/>`;
+  s+=cyl(cx,320,88,51,150,cut?'rgba(170,215,240,.28)':'#fdfdfb');
+  if(cut){
+    s+=cyl(cx,318,82,47,95,'rgba(80,165,220,.5)','stroke-width="1.4"');
+    const j=on?Math.sin(t*120)*1.2:0;
+    s+=`<ellipse cx="${cx}" cy="${f1(312+j)}" rx="30" ry="17" fill="#d8d2c4"/><ellipse cx="${cx}" cy="${f1(311+j)}" rx="19" ry="10" fill="#c9ced6"/>`;
+    if(on){
+      for(let i=0;i<3;i++){const k=(t*.9+i/3)%1,y=305-k*78,rx=28-k*12;s+=`<ellipse cx="${cx}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(rx*.55)}" fill="none" stroke="#fff" stroke-opacity="${(1-k).toFixed(2)}"/>`}
+      const fh=16+5*Math.sin(t*22);
+      s+=`<path d="M${cx-20},223Q${cx},${f1(223-fh*2)} ${cx+20},223" fill="rgba(80,165,220,.85)" stroke-width="1.6"/>`;
+      for(let i=0;i<4;i++){const k=(t*1.6+i/4)%1;s+=`<circle cx="${f1(cx+(i-1.5)*9*k)}" cy="${f1(223-fh-k*34)}" r="2.2" fill="#fff" stroke-width="1"/>`}
+    }
+    s+=`<path d="M${cx-88},320V170M${cx+88},170V320M${cx-88},320A88,51 0 0 0 ${cx+88},320" fill="none"/>`;
+  }else{
+    s+=`<rect x="${cx-10}" y="240" width="20" height="115" rx="9" fill="#fff"/><path d="M${cx-10},275H${cx+10}V346Q${cx+10},355 ${cx},355Q${cx-10},355 ${cx-10},346Z" fill="#7cc4e8"/>`;
+  }
+  s+=cyl(cx,170,26,15,24,'#fbfaf6');
+  s+=`<ellipse cx="${cx}" cy="146" rx="15" ry="8.5" fill="#3a3a3a"/></g>`;
+  s+=H.mist.map(m=>{const o=1-m.l;return `<circle cx="${f1(m.x)}" cy="${f1(m.y)}" r="${f1(m.r)}" fill="${H.tap?'#f1ede4':'#fff'}" fill-opacity="${(.9*o).toFixed(2)}" stroke="${K}" stroke-opacity="${(.3*o).toFixed(2)}" stroke-width="1.2"/>`}).join('');
+  if(H.lab){const pl='#f6e3a1';s+=[
+    [275,150,405,128,['Mist outlet'],'start'],[348,245,405,212,['Water tank'],'start'],[289,312,405,298,['Piezo disc,','1.7 MHz'],'start'],[cx+70,350,405,372,['Fan + air duct'],'start'],
+    [248,214,115,166,['Capillary waves','fling off mist'],'end'],[240,272,115,262,['Pressure','waves'],'end'],[cx-60,352,115,360,['Oscillator','circuit'],'end']
+  ].map(a=>lab(...a,pl)).join('')}
+  hs.innerHTML=s;
+}
+function syncH(){
+  $('hPow').textContent=H.on?'Turn off':'Turn on';
+  $('hPow').setAttribute('aria-pressed',H.on);$('hCut').setAttribute('aria-pressed',H.cut||H.lab);$('hLab').setAttribute('aria-pressed',H.lab);$('hTap').setAttribute('aria-pressed',H.tap);
+  $('hsay').textContent=H.on
+    ?'On. The disc under the water vibrates 1.7 million times a second. Its pressure waves pile up at the surface into tiny capillary waves, whose crests snap off as droplets about 3 µm wide, light enough to float. The fan carries them out. Nothing gets hot.'+(H.tap?' With tap water, every droplet carries dissolved minerals, which settle as white dust once the water evaporates.':'')
+    :'Off. The tank holds still water at room temperature. Turn it on, or open the cutaway to see what sits under the water.';
+  syncDust();
+}
+function syncDust(){const n=H.dust.length;$('hdust').textContent=H.tap?`White mineral dust on the shelf: ${n} specks`:'Distilled water: the mist carries nothing but water.';$('hClr').hidden=!n}
+$('hPow').onclick=()=>{H.on=!H.on;syncH()};
+$('hCut').onclick=()=>{H.cut=!(H.cut||H.lab);if(!H.cut)H.lab=false;syncH()};
+$('hLab').onclick=()=>{H.lab=!H.lab;syncH()};
+$('hTap').onclick=()=>{H.tap=!H.tap;$('hTap').textContent=H.tap?'Use distilled water':'Use tap water';syncH()};
+$('hClr').onclick=()=>{H.dust=[];syncDust()};
+
+/* ---------- Fig 2: piezo ---------- */
+const P={mode:'off',f:0,p:0,t:0,lab:false};
+const ps=$('ps');
+const iso=(x,y,z)=>[230+(x-y)*.866,230+(x+y)*.5-z];
+const pt=(x,y,z)=>iso(x,y,z).map(f1).join(',');
+const box=(x0,y0,z0,x1,y1,z1,top,s1,s2)=>
+  `<path d="M${pt(x0,y1,z0)}L${pt(x1,y1,z0)}L${pt(x1,y1,z1)}L${pt(x0,y1,z1)}Z" fill="${s1}"/>`+
+  `<path d="M${pt(x1,y0,z0)}L${pt(x1,y1,z0)}L${pt(x1,y1,z1)}L${pt(x1,y0,z1)}Z" fill="${s2}"/>`+
+  `<path d="M${pt(x0,y0,z1)}L${pt(x1,y0,z1)}L${pt(x1,y1,z1)}L${pt(x0,y1,z1)}Z" fill="${top}"/>`;
+const SAY={
+  off:'No voltage. The ions inside each crystal cell sit in their resting spots, and the disc keeps its thickness.',
+  pos:'Top electrode positive. The electric field pushes the small Ti⁴⁺ ion inside every cell, the cells stretch, and the whole disc gets slightly thicker.',
+  neg:'Polarity flipped. The ion shifts the other way, the cells squash, and the disc gets thinner.',
+  ac:'Alternating voltage: thicker, thinner, thicker… That back-and-forth is the vibration. In your humidifier it happens 1.7 million times a second, at the disc’s resonant frequency.',
+  squeeze:'The effect runs backwards too. Press the crystal, the ions shift, and charge appears on the electrodes: the meter swings. That’s how a grill lighter makes its spark.'
+};
+function drawP(){
+  const f=P.f,p=P.p,X=160-5*f,Y=110,zT=4+50+16*f,sq=P.mode==='squeeze';
+  let s=`<ellipse cx="252" cy="312" rx="140" ry="62" fill="#00000014"/>`;
+  s+=`<g filter="url(#ink)" stroke="${K}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">`;
+  const wx=f1(iso(0,Y,0)[0]),wyT=f1(iso(0,Y,zT+2)[1]),wyB=f1(iso(0,Y,2)[1]);
+  s+=`<path d="M${wx},${wyT}H90Q60,${wyT} 60,206" fill="none" stroke="#c8692a" stroke-width="3.5"/><path d="M${wx},${wyB}H90Q60,${wyB} 60,254" fill="none" stroke="#c8692a" stroke-width="3.5"/>`;
+  s+=`<circle cx="60" cy="230" r="24" fill="#fff"/>`;
+  if(!sq)s+=`<path d="M44,230q8,-14 16,0t16,0" fill="none" stroke-width="2.2"/>`;
+  else{const a=(-60+120*p)*Math.PI/180;s+=`<path d="M43,238A19,19 0 0 1 77,238" fill="none" stroke-width="1.2"/><line x1="60" y1="242" x2="${f1(60+19*Math.sin(a))}" y2="${f1(242-19*Math.cos(a))}" stroke="${A}" stroke-width="2.5"/>`;
+    if(p>.8)s+=`<path d="M86,186l9,9-7,4 11,10" stroke="${A}" fill="none" stroke-width="2.5"/>`}
+  s+=box(0,0,0,X,Y,4,'#e6e9ee','#c9ced6','#b4bac4');
+  s+=box(0,0,4,X,Y,zT,'#f4f1ea','#e2dccf','#cfc7b6');
+  s+=box(0,0,zT,X,Y,zT+4,'#e6e9ee','#c9ced6','#b4bac4');
+  if(Math.abs(f)>.05){const d=f>0;[35,X/2,X-35].forEach(x=>{const a=iso(x,Y,d?zT-6:10),b=iso(x,Y,d?10:zT-6);s+=`<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${A}" stroke-width="2.5" stroke-opacity="${Math.min(1,Math.abs(f)).toFixed(2)}" marker-end="url(#ar)"/>`});
+    if(!sq){const[a,b]=iso(6,Y,zT+4),[c,e]=iso(6,Y,0);s+=`<text x="${f1(a-4)}" y="${f1(b-6)}" font-family="Kalam" font-size="24" fill="${A}" stroke="none">${f>0?'+':'−'}</text><text x="${f1(c-4)}" y="${f1(e+22)}" font-family="Kalam" font-size="24" fill="${A}" stroke="none">${f>0?'−':'+'}</text>`}}
+  if(sq){const g=4+30*(1-p);s+=box(40,25,zT+4+g,130,90,zT+30+g,'#9fb4c9','#7f97ae','#6a8199')}
+  const[lx,ly]=iso(X*.75,Y*.3,zT+4);
+  s+=`<line x1="${f1(lx)}" y1="${f1(ly)}" x2="372" y2="180" stroke-dasharray="5 5" stroke-width="1.5"/><circle cx="420" cy="118" r="80" fill="#fff"/>`;
+  const h=40*(1+.18*f),w=42*(1-.05*f),ty=16*f;
+  s+=`<rect x="${f1(420-w)}" y="${f1(118-h)}" width="${f1(2*w)}" height="${f1(2*h)}" fill="none" stroke-width="1.2" stroke-dasharray="3 4"/>`;
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>s+=`<circle cx="${f1(420+a*w)}" cy="${f1(118+b*h)}" r="11" fill="#8d939c"/>`);
+  [[-1,0],[1,0],[0,-1],[0,1]].forEach(([a,b])=>s+=`<circle cx="${f1(420+a*w)}" cy="${f1(118+b*h)}" r="6" fill="#e0523a"/>`);
+  s+=`<circle cx="420" cy="${f1(118+ty)}" r="8" fill="#3b7dd8"/></g>`;
+  if(P.lab){const pl='#f9c9b2',[ex,ey]=iso(X-10,15,zT+4),[cx2,cy2]=iso(X/2,Y,zT/2),[fx,fy]=iso(35,Y,zT/2);s+=[
+    [f1(ex),f1(ey),412,300,['Silver','electrodes'],'start'],[f1(cx2),f1(cy2),205,398,['PZT ceramic'],'middle'],[60,206,60,172,[sq?'Voltmeter':'AC drive'],'middle'],
+    [f1(fx),f1(fy),120,322,['Electric','field'],'end'],[420,f1(118+ty),420,228,['Ti⁴⁺ ion'],'middle'],[f1(420-w),f1(118-h),330,34,['Pb²⁺'],'end'],[f1(420+w),118,512,214,['O²⁻'],'end']
+  ].map(a=>lab(...a,pl)).join('')}
+  ps.innerHTML=s;
+}
+const pBtns=[...document.querySelectorAll('#pm [data-m]')];
+function syncP(){pBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===P.mode));$('pLab').setAttribute('aria-pressed',P.lab);$('psay').textContent=SAY[P.mode]}
+pBtns.forEach(b=>b.onclick=()=>{P.mode=b.dataset.m;P.t=0;syncP()});
+$('pLab').onclick=()=>{P.lab=!P.lab;syncP()};
+
+/* ---------- loop ---------- */
+const vis={hs:true,ps:true};
+const io=new IntersectionObserver(es=>es.forEach(e=>vis[e.target.id]=e.isIntersecting));io.observe(hs);io.observe(ps);
+let fr=0;
+function loop(){
+  if(++fr%2===0){
+    stepH();if(vis.hs)drawH();
+    P.t+=1/30;let tg=0;const m=P.mode;
+    if(m==='pos')tg=1;else if(m==='neg')tg=-1;else if(m==='ac')tg=Math.sin(P.t*2*Math.PI*.7);
+    if(m==='squeeze'){const q=Math.max(0,Math.sin(P.t*2*Math.PI*.35));P.p+=(q*q-P.p)*.2;tg=-.9*P.p}else P.p+=(0-P.p)*.2;
+    P.f+=(tg-P.f)*(m==='ac'?.35:.15);
+    if(vis.ps)drawP();
+    if(fr%30===0&&H.tap)syncDust();
+  }
+  requestAnimationFrame(loop);
+}
+syncH();syncP();drawH();drawP();requestAnimationFrame(loop);
+}
+</script>
+</body></html>
