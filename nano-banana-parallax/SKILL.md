@@ -1,6 +1,8 @@
 ---
 name: nano-banana-parallax
 description: "Builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini Nano Banana 3's native transparency and Playwright contrast QA. Use when creating an immersive scroll-driven 2.5D microsite or layered visual story."
+metadata:
+  tags: [Design]
 ---
 
 # Nano Banana Parallax

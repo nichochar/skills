@@ -6,22 +6,30 @@ Each skill is a top-level folder with a `SKILL.md` (YAML frontmatter + Markdown 
 
 ## Skills
 
-- **bro** — restates the previous message in plain human language, no jargon. Invoke with `/bro`; it never fires on its own.
+### Design
+
 - **create-canvas** — Build a freeform canvas to explore, compare, and iterate on ideas. Credit: [Julien Thibeaut / ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/create-canvas) (MIT).
-- **explain-diff** — turns a diff, branch, or PR into a self-contained HTML explainer with background, intuition, a code walkthrough, and an interactive quiz.
 - **extract-taste** — Turn a site, image, video or app into a canvas of its taste: palette, fonts, type scale and key elements, rebuilt in real code. Credit: [Julien Thibeaut / ibelick/skills](https://github.com/ibelick/skills/tree/main/skills/extract-taste) (MIT).
-- **grill-me** — grills you in rounds of numbered questions (each with a recommended answer) until it has a strong shared understanding of a project or task. Triggers on `/grill`, `/grill-me`, or similar.
-- **socratic-tutor** — turns an LLM into a strict personal tutor that teaches a topic of your choice using the Socratic method: a diagnostic, a skill map with levels 0-5, one question at a time, spaced review, and a final assessment. Credit: [Jane Street / janestreet/agent_skills](https://github.com/janestreet/agent_skills) (MIT).
-- **i-have-adhd** — shapes every reply for an ADHD reader: concrete next action first, numbered steps, no tangents, real time estimates.
-- **technical-writing** — layered technical-writing standard (Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax) for docs, RFCs, READMEs, PR descriptions, and commit messages. Invoke with `/technical-writing`; it never fires on its own. Credit: [cursor/plugins (pstack)](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md).
-- **writing-review** — critiques essays and blog posts structure-first (one point, lead, mechanism, missing objection, ending), then evidence, voice, and lines; always ends with a ship / one-pass-away / rework verdict.
 - **animate** — builds an animation from scratch, deciding in order whether it should animate, its purpose, tool, properties, curve and duration, interruptions and exit. Credit: [Emil Kowalski / emilkowalski/skills](https://github.com/emilkowalski/skills/tree/main/skills/animate).
 - **architecture-diagram** — draws a high-level architecture diagram of a system as a hand-written SVG for a README or docs, with a short written section beside it, in light and dark themes.
 - **domain-naming** — finds an available .com for a new business, product or project, on two tracks (exact-match search phrases and brandable names), checked against Vercel's registrar. Credit: Sean ([seanmor5's gist](https://gist.github.com/seanmor5/9ddcf55037f4bda2f3ccd0b805878ecd)).
 - **isometric-explainer** — explains how a machine, device or physical mechanism works as an interactive web page of hand-inked isometric figures with working buttons and a caption that changes with the state.
 - **nano-banana-parallax** — builds scroll-driven 4K multi-plane 2.5D parallax storytelling websites using Gemini Nano Banana's native transparency and Playwright contrast QA. Credit: [Google Gemini / google-gemini/demolab](https://github.com/google-gemini/demolab/tree/main/skills/nano-banana-parallax) (Apache-2.0).
+
+### Communication
+
+- **bro** — restates the previous message in plain human language, no jargon. Invoke with `/bro`; it never fires on its own.
+- **explain-diff** — turns a diff, branch, or PR into a self-contained HTML explainer with background, intuition, a code walkthrough, and an interactive quiz.
+- **socratic-tutor** — turns an LLM into a strict personal tutor that teaches a topic of your choice using the Socratic method: a diagnostic, a skill map with levels 0-5, one question at a time, spaced review, and a final assessment. Credit: [Jane Street / janestreet/agent_skills](https://github.com/janestreet/agent_skills) (MIT).
+- **i-have-adhd** — shapes every reply for an ADHD reader: concrete next action first, numbered steps, no tangents, real time estimates.
+- **technical-writing** — layered technical-writing standard (Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax) for docs, RFCs, READMEs, PR descriptions, and commit messages. Invoke with `/technical-writing`; it never fires on its own. Credit: [cursor/plugins (pstack)](https://github.com/cursor/plugins/blob/main/pstack/skills/technical-writing/SKILL.md).
+- **writing-review** — critiques essays and blog posts structure-first (one point, lead, mechanism, missing objection, ending), then evidence, voice, and lines; always ends with a ship / one-pass-away / rework verdict.
 - **pm-doc-adversarial-review** — pressure-tests a PM doc (problem statement, one-pager, PRD, strategy, proposal) on both the thinking and the writing, returning ranked findings, hard questions and a verdict, without rewriting it.
 - **ultra-adversarial-writing-review** — swarm-reviews a draft or outline with about 20 adversarial subagent critics in two voting rounds, then rewrites it with the winning suggestions.
+
+### Workflow
+
+- **grill-me** — grills you in rounds of numbered questions (each with a recommended answer) until it has a strong shared understanding of a project or task. Triggers on `/grill`, `/grill-me`, or similar.
 
 ## Installing
 

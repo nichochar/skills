@@ -1,6 +1,8 @@
 ---
 name: architecture-diagram
 description: "Draws a high-level architecture diagram of a system as a hand-written SVG for a README or docs, with a short written section beside it. A handful of cards in one row, real product logos, a database cylinder for storage, one small illustration of the physical device, and one hand-written annotation on the design choice that matters. It switches between light and dark themes. Use when asked for an architecture diagram, a system diagram, or a picture of how a project fits together. Not for data charts, flowcharts of code logic, sequence diagrams or slide decks."
+metadata:
+  tags: [Design]
 ---
 
 # Architecture diagram

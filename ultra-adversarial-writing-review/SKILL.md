@@ -1,6 +1,8 @@
 ---
 name: ultra-adversarial-writing-review
 description: "Swarm-review a draft or outline with ~20 adversarial subagent critics in two voting rounds, then rewrite it with the winning suggestions. Use when asked for an ultra/adversarial/swarm review."
+metadata:
+  tags: [Communication]
 ---
 
 # Ultra-adversarial writing review

@@ -1,6 +1,8 @@
 ---
 name: writing-review
 description: Review non-fiction writing (essays, blog posts). Use when asked to critique, review, or give feedback on a draft. Structure first, lines last, always end with a verdict.
+metadata:
+  tags: [Communication]
 ---
 
 # Writing Review

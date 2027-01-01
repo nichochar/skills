@@ -1,6 +1,8 @@
 ---
 name: grill-me
 description: Ask the user questions about a project or task until you share a strong understanding. Trigger when they invoke "/grill", "/grill-me" or similar language.
+metadata:
+  tags: [Workflow]
 ---
 
 # Grill Me

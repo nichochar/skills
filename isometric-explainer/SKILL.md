@@ -1,6 +1,8 @@
 ---
 name: isometric-explainer
 description: "Explains how a machine, device or physical mechanism works as an interactive web page of hand-inked isometric figures with working buttons (power, cutaway, labels, modes) and a short caption that changes with the state. Use when asked to show, illustrate or explain how a physical thing works (a humidifier, a kettle, a lock, a piezo crystal, a camera shutter) or for a \"Colorfigures-style\" figure. Not for data charts, software architecture diagrams, flowcharts or static illustrations."
+metadata:
+  tags: [Design]
 ---
 
 # Isometric explainer

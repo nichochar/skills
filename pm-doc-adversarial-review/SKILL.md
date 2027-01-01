@@ -1,6 +1,8 @@
 ---
 name: pm-doc-adversarial-review
 description: "Pressure-test a PM doc (problem statement, one-pager, PRD, strategy, proposal, exec pre-read) on both the thinking and the writing. Use when asked to review, critique, red-team, sharpen or \"tear apart\" a product doc. Returns ranked findings, the hardest questions a skeptical room would ask, and a verdict. Never rewrites the doc."
+metadata:
+  tags: [Communication]
 ---
 
 # PM doc adversarial review

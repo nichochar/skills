@@ -1,6 +1,8 @@
 ---
 name: domain-naming
 description: "Find an available .com for a new business, product or project. Researches the market, generates names on two tracks (exact-match search phrases and brandable names), checks every one against Vercel's registrar, and presents only registrable domains with prices and the case for each track. Use whenever the user needs a domain, a product or company name, or asks whether a name is available. For expiring, dropped or aged domains bought for their history, use aeo-domain-scout."
+metadata:
+  tags: [Design]
 ---
 
 # Domain naming

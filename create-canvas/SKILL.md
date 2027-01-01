@@ -1,6 +1,8 @@
 ---
 name: create-canvas
 description: Build a freeform canvas to explore, compare, and iterate on anything.
+metadata:
+  tags: [Design]
 ---
 
 # Create canvas
